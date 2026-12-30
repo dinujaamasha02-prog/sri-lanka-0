@@ -1,0 +1,305 @@
+<html>
+
+<head>
+
+<title>Sri Lanka</title>
+
+<meta name="viewport"
+content="width=device-width,initail-scale=1.0">
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+<style>
+
+body{background:#071a2e;color:white;font-family:sans-serif;margin:0}
+
+h1{
+
+  font-size:80px;
+  color:#facc15;
+  text-shadow:0 0 25px #0ea5e9;
+  animation:wetenna 1.2s ease;
+
+}
+
+h1{font-size:80px;animation:wetenna 1.2s ease}
+
+@keyframes wetenna{
+
+0%{transform:translateY(-250px);opacity:0}
+60%{transform:translateY(25px);opacity:1}
+80%{transform:translateY(-12px)}
+100%{transform:translateY(0)}
+}
+
+
+#map{height:70vh;width:94%;margin:20px auto;border-radius:20px;border:3px solid #0ea5e9}
+
+.snow{position:fixed;top:-20px;color:white;z-index:9999;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+
+#popup{
+
+position: fixed;
+
+top: 50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+color:black;
+padding: 40px;
+border-radius:20px;
+text-align: center;
+z-index:9999;
+box-shadow:0 0 30px black;
+
+}
+
+#popup h1{
+
+font-size:36px;
+margin:0;
+}
+
+#closeBtn{
+ 
+posision:absolute;
+top:10px;
+right:15px;
+font-size:30px;
+cursor:pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<center><h1>SRI LANKA</h1></center>
+
+<center><h2 id="greeting" style="color:lightblue"></h2></center>
+
+<center><h2 id="Clock"></h2></center>
+
+<center><h2 id="Date"></h2></center>
+
+<center><p id="load">Map is Loading...</p></center>
+
+<center>
+
+<iframe src="https://maps.google.com/maps?q=Sri%20Lanka&t=&z=8&ie=UTF8&iwloc=&output=embed" width="94%" height="500" style="border:3px solid #0ea5e9;border-radius 20px" onload="document.getElementById('load').style.display='none'"></iframe>
+</center>
+
+
+
+<script>
+
+if(new Date().getMonth()==11){
+
+for(let i=0;i<60;i++){
+
+let s=document.createElement('div')
+
+s.className='snow';
+s.innerHTML='*';
+s.style.left=Math.random()*100+'vw';
+s.style.fontSize=(25+Math.random()*20)+'px';
+s.style.animationDuration=(3+Math.random()*5)+'s';
+
+document.body.appendChild(s);
+
+}
+
+}
+
+setInterval(function(){
+
+document.getElementById('Clock').textContent=new Date().toLocaleTimeString();
+
+
+
+document.getElementById('Date').textContent=new Date().toLocaleDateString();
+
+let hour=new Date().getHours();
+
+let text='';
+
+if(hour<12){text='Good Morning!';}
+else if(hour<17){text='Good Afternoon!';}
+else if(hour<20){text='Good Evening!';}
+else{text='Good Night!';}
+
+document.getElementById('greeting').innerText=text;
+
+},1000);
+
+document.getElementById('closeBtn').onclick=function(){
+document.getElementById('popup').style.display='none';
+
+};
+
+</script>
+
+
+
+
+<div id="popup">
+
+<span id="closeBtn" onclick="document.getElementById('popup').style.display='none'">&times;</span>
+
+<h1>Happy New Year</h1>
+
+<p>2027</p>
+
+</div>
+
+<script>
+
+var today=new Date();
+
+if(today.getMonth()!=0 || today.getDate()!=1){
+
+document.getElementById('popup').style.display='none';
+
+}
+
+</script>
+
+<center>
+
+<p><h2>President Sri Lanka</h2></p>
+
+<img src="president.png" width="500"></img src>
+
+<h2><font color="red">Mr. Anura Kumara Dissanayake</font color></h2>
+
+</center>
+
+<center>
+
+<p><h2>Prime Minister Sri Lanka</h2></center>
+
+<center><img src="prime minister.png" width="450"></center>
+
+<center><h2><font color="red">Dr. Harini Amarasuriya</font color></h2></center>
+
+</center>
+
+<center><p><font color="dark green"><h2>Places Sri Lanka</h2></font color></p></center>
+
+<center>
+
+<h3>Sigiriya</h3>
+
+<img src="sigiriya.png" width="300"></img src>
+
+<br><br>
+
+<button onclick="document.getElementById('map2').style.display='block'" style="background:#d97706; color:white; padding:12px 20px; border:none; border-radius:30px; font-weight:bold; cursor:pointer;">
+  Location In Map
+</button>
+
+<br><br>
+
+<div id="map2" style="display:none;">
+  <iframe src="https://maps.google.com/maps?q=Sigiriya&t=&z=17&ie=UTF8&iwloc=&output=embed" width="100%" height="460" style="border:0; border-radius:15px;" allowfullscreen="" loading="lazy"></iframe>
+</div>
+
+
+</center>
+
+<h4><font color="pink">Sigiriya, site in central Sri Lanka consisting of the ruins of an ancient stronghold that was built in the late 5th century ce on a remarkable monolithic rock pillar. The rock, which is so steep that its top overhangs the sides, rises to an elevation of 1,144 feet (349 metres) above sea level and is some 600 feet (180 metres) above the surrounding plain.Sigiriya, Sri LankaSigiriya, Sri Lanka, designated a World Heritage site in 1982.The Sinhalese king Kashyapa I (reigned 477–495) built a palace in the shape of a monumental lion on the several acres of ground at the summit, intending it to be a safeguard against his enemies. However, the king was defeated in 495, and the palace fell into ruin. The site soon became a pilgrimage destination, however, and it is now a popular tourist spot. Visitors begin the final ascent to the top through the open paws of the lion, one of the few remaining portions of the palace that are still intact. Also notable are 21 rock paintings of apsaras (celestial singers and dancers). Sigiriya was designated a UNESCO World Heritage site in 1982.</font color></h4>
+
+<center>
+
+<h3>Sri Dalada Maligawa</h3>
+
+<img src="dalada maligawa.png" width="300">    
+
+<br><br>
+
+<button onclick="document.getElementById('map').style.display='block'" style="background:#d97706; color:white; padding:12px 20px; border:none; border-radius:30px; font-weight:bold; cursor:pointer;">
+   Location In Map
+</button>
+
+<br><br>
+
+<div id="map" style="display:none;">
+  <iframe src="https://maps.google.com/maps?q=Sri%20Dalada%20Maligawa&t=&z=17&ie=UTF8&iwloc=&output=embed" width="100%" height="460" style="border:0; border-radius:15px;" allowfullscreen="" loading="lazy"></iframe>
+</div>
+
+</center>
+
+<h4><font color="pink">Sri Dalada Maligawa is a Buddhist temple in Kandy, Sri Lanka. It is located in the Royal Palace Complex of the former Kingdom of Kandy, which houses the relic of the tooth of the Buddha. Since ancient times, the relic has played an important role in local politics because it is believed that whoever holds the relic holds the governance of the country. The relic was historically held by Sinhalese kings. The Temple of the Tooth is a World Heritage Site mainly due to the temple and the relic.Bhikkhus of two particular chapters, the Malwathu chapter and the Asgiri chapter, conduct daily worship in the inner chamber of the temple. Rituals are performed three times daily: at dawn, at noon and in the evenings. On Wednesdays, there is a symbolic bathing of the relic with a herbal preparation made from scented water and fragrant flowers called Nanumura Mangallaya; this holy water is believed to contain healing powers and is distributed among those present. The Kandy Esala Perahera is conducted annually to pay homage to the Sacred Tooth Relic.</font color></h4>
+
+<center>
+
+<h3>Ruwanweli Maha Seya</h3>
+
+<img src="ruwanmalisaya.png" width="300">    
+
+<br><br>
+
+<button onclick="document.getElementById('map3').style.display='block'" style="background:#d97706; color:white; padding:12px 20px; border:none; border-radius:30px; font-weight:bold; cursor:pointer;">
+   Location In Map
+</button>
+
+<br><br>
+
+<div id="map3" style="display:none;">
+  <iframe src="https://maps.google.com/maps?q=Ruwanweli%20Maha%20Seya&t=&z=17&ie=UTF8&iwloc=&output=embed" width="100%" height="460" style="border:0; border-radius:15px;" allowfullscreen="" loading="lazy"></iframe>
+</div>
+
+</center>
+
+<h4><font color="pink">The Ruwanweli Maha Seya, also known as the Maha Thupa (lit. 'the Great Thupa'), is a stupa (a hemispherical structure containing relics) in Anuradhapura, Sri Lanka. Two quarts or one dona of the Buddha's relics are enshrined in the stupa, making it the largest collection of his relics anywhere. It was built by Sinhalese King Dutugemunu in c. 140 B.C., who became king of Sri Lanka after a war in which the Chola King Elāra (Ellalan) was defeated. It is also known as Swarnamali Seya, Svaṇṇamāli Mahaceti and Rathnamali Seya.This is one of the "Solosmasthana"  and the "Atamasthana". The stupa is one of the world's tallest ancient monuments, standing at 103 m and with a circumference of 290 m. The original stupa had been about 55 m in height and was renovated by many kings. The Kaunghmudaw Pagoda in Sagaing, Myanmar is modeled after this stupa The Mahavamsa contains a detailed account on the construction and the opening ceremony of the stupa.</font color></h4>
+
+<center>
+
+<h3>Adam's Peak</h3>
+
+<img src="sripadaya.png" width="300">    
+
+<br><br>
+
+<button onclick="document.getElementById('map4').style.display='block'" style="background:#d97706; color:white; padding:12px 20px; border:none; border-radius:30px; font-weight:bold; cursor:pointer;">
+   Location In Map
+</button>
+
+<br><br>
+
+<div id="map4" style="display:none;">
+  <iframe src="https://maps.google.com/maps?q=Adam's%20Peak&t=&z=17&ie=UTF8&iwloc=&output=embed" width="100%" height="460" style="border:0; border-radius:15px;" allowfullscreen="" loading="lazy"></iframe>
+</div>
+
+</center>
+
+<h4><font color="pink">Adam's Peak is a 2,243 m tallconical sacred mountain and place of pilgrimage in central Sri Lanka, famous for the Sri Pada Sinhala:lit. 'sacred footprint'), a 1.8 m (5 ft 11 in) hollow, footprint-like rock formation near the summit whose name is also used for the mountain itself.The formation is identified differently by adherents of several religious traditions: in Buddhist tradition as the footprint of the Buddha. in Sri Lankan Hindu tradition as that of Hanuman or Shiva  and in some Islamic and Christian traditions as that of Adam or St. Thomas the Apostle.In Buddhist sources the mountain is also known as Mount Malaya, particularly in the Mahayana Lankavatara Sutra, which states that the Buddha preached the sutra on its summit and describes the mountain as the abode of Ravana, overlord of the Rakshasas and ruler of Lanka. Other names found in Sanskrit sources include Mount Lanka, Ratnagiri ("Mountain of Gems"), Malayagiri, and Mount Rohana.Adam's Peak is also regarded as the abode of the deity Saman and consequently bears several names associated with him, including Samanthakūta in Pali and Samonalakanda ("Mountain of Saman").</font color></h4>
+
+<center>
+
+<h3>Kiri Wehera</h3>
+
+<img src="kiriwehera.png" width="300">    
+
+<br><br>
+
+<button onclick="document.getElementById('map5').style.display='block'" style="background:#d97706; color:white; padding:12px 20px; border:none; border-radius:30px; font-weight:bold; cursor:pointer;">
+   Location In Map
+</button>
+
+<br><br>
+
+<div id="map5" style="display:none;">
+  <iframe src="https://maps.google.com/maps?q=Kiri%20Wehera&t=&z=17&ie=UTF8&iwloc=&output=embed" width="100%" height="460" style="border:0; border-radius:15px;" allowfullscreen="" loading="lazy"></iframe>
+</div>
+
+</center>
+
+<h4><font color="pink">Kiri Vehera is an ancient stupa situated in Monaragala, Kataragama, Sri Lanka. This stupa probably dates back to the 3rd century BC and is believed to have been built by King Mahanaga brother of king Devanampiyatissa; a regional ruler of Kataragama area. One of the most popular Buddhist pilgrimage sites in the country, Kiri Vehera is among the Solosmasthana, the 16 most sacred Buddhist pilgrimage sites of ancient Sri Lanka. This stupa which is 95 ft. in height with a circumference of 280 ft. is located 800 m North to the famous Ruhunu Maha Kataragama Devalaya.</font color></h4>
+
+</body>
+
+ </html>
