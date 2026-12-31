@@ -71,13 +71,80 @@ cursor:pointer;
 
 }
 
+@keyframes wave{
+  from{transform:rotate(-3deg) skewY(-3deg)}
+  to{transform:rotate(3deg) skewY(3deg)}
+}
+
 </style>
 
 </head>
 
 <body>
 
-<center><h1>SRI LANKA</h1></center>
+<div id="newyear" style="position:absolute;left:15px;top:15px;text-align:center;font-weight:bold;font-size:30px"></div>
+
+<style>
+#newyear span{
+  display:inline-block;
+  opacity:0;
+  animation:up 2.5s forwards;
+}
+@keyframes up{
+  0%{opacity:0;transform:scale(0.3)}
+  30%{opacity:1;transform:scale(1.4)}
+  50%{opacity:1;transform:scale(1)}
+  80%{opacity:1;transform:scale(1)}
+  100%{opacity:1;transform:scale(1)}
+}
+}
+</style>
+
+<script>
+let text="Happy New Year\n2027";
+let box=document.getElementById("newyear");
+let delay=0;
+for(let ch of text){
+  if(ch=="\n"){ box.innerHTML+="<br>"; continue; }
+  let s=document.createElement("span");
+  s.textContent=ch==" " ? "\u00A0" : ch;
+  s.style.animationDelay=delay+"s";
+  box.appendChild(s);
+  delay+=0.15;
+}
+if(new Date() >= new Date(2027,1,1)){
+  box.style.display="none";
+}
+</script>
+
+<div style="display:flex;flex-direction:column;align-items:center;gap:5px;">
+  <h1 style="margin:0">SRI LANKA</h1>
+  <canvas id="flag" width="300" height="200" style="width:220px"></canvas>
+</div>
+
+<script>
+let c=document.getElementById("flag");
+let x=c.getContext("2d");
+let img=new Image();
+img.crossOrigin="anonymous";
+img.src="https://upload.wikimedia.org/wikipedia/commons/1/11/Flag_of_Sri_Lanka.svg";
+let t=0;
+function draw(){
+  x.clearRect(0,0,300,200);
+  if(img.complete && img.width>0){
+    for(let i=0;i<280;i++){
+      let wave=Math.sin(i*0.03+t)*(i/280)*24;
+      x.drawImage(img,i/280*img.width,0,img.width/280,img.height,i,20+wave,1,140);
+    }
+  }
+  t+=0.13;
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+
+
+
 
 <center><h2 id="greeting" style="color:lightblue"></h2></center>
 
@@ -101,12 +168,6 @@ if(new Date().getMonth()==11){
 for(let i=0;i<60;i++){
 
 let s=document.createElement('div')
-
-s.className='snow';
-s.innerHTML='*';
-s.style.left=Math.random()*100+'vw';
-s.style.fontSize=(25+Math.random()*20)+'px';
-s.style.animationDuration=(3+Math.random()*5)+'s';
 
 document.body.appendChild(s);
 
@@ -258,7 +319,7 @@ document.getElementById('popup').style.display='none';
 
 <center>
 
-<h3>Adam's Peak</h3>
+<h3>Sri Padaya</h3>
 
 <img src="sripadaya.png" width="300">    
 
